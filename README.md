@@ -2,81 +2,29 @@
 
 ## Install
 
-Install all skills for your agent, then start a fresh session.
-
-<details>
-<summary>Claude Code</summary>
+Install all skills with [`npx skills`](https://github.com/vercel-labs/skills). For Claude Code, run
 
 ```sh
 npx skills add azvaliev/skills -g -a claude-code -s '*'
 ```
 
-</details>
+## Artifacts
 
-<details>
-<summary>Codex</summary>
+Get a private Claude Artifact that puts the answer first.
 
-```sh
-npx skills add azvaliev/skills -g -a codex -s '*'
-```
+### Why use it
 
-</details>
+Three before-and-after examples with fictional data.
 
-<details>
-<summary>Cursor</summary>
+- [Weigh $60 in savings against 8 stale thumbnails](skills/artifact/examples/comparison.png)
+- [Spot the chart bug that only appeared in dark mode](examples/dark-mode.png)
+- [See where to click to schedule a weekly report](examples/setup.png)
 
-```sh
-npx skills add azvaliev/skills -g -a cursor -s '*'
-```
+### Skills
 
-</details>
+- [`/artifact`](skills/artifact/SKILL.md) turns a question, screenshot or set of results into a visual explanation.
+- [`/pr-explainer`](skills/pr-explainer/SKILL.md) uses `/artifact` to show the same task before and after a pull request.
 
-<details>
-<summary>Gemini CLI</summary>
+Your agent needs to delegate to Claude Opus 5.6 at high effort and check the page in a browser. Without [Artifact publishing access](https://code.claude.com/docs/en/artifacts#availability), it returns local HTML.
 
-```sh
-npx skills add azvaliev/skills -g -a gemini-cli -s '*'
-```
-
-</details>
-
-<details>
-<summary>GitHub Copilot</summary>
-
-```sh
-npx skills add azvaliev/skills -g -a github-copilot -s '*'
-```
-
-</details>
-
-<details>
-<summary>OpenCode</summary>
-
-```sh
-npx skills add azvaliev/skills -g -a opencode -s '*'
-```
-
-</details>
-
-## Review Pages
-
-Give your agent a diff, a screenshot or a set of results. Get one HTML page that shows what changed and why it matters.
-
-- [`/artifact`](skills/artifact/SKILL.md) makes visual explanations, comparisons and setup guides.
-- [`/pr-explainer`](skills/pr-explainer/SKILL.md) uses `/artifact` to show the same task before and after a pull request, including the step that changed the outcome.
-
-Both skills return a private Claude Artifact link by default. You get local HTML only if your agent lacks [Artifact publishing access](https://code.claude.com/docs/en/artifacts#availability).
-
-Your agent needs to delegate to Claude Opus 5.6 at high effort and open a browser to check the result.
-
-### Make it yours
-
-Both skills work out of the box. For your own defaults, copy [the example](taste.example.md) to `~/.config/review-pages/taste.md` and edit it. Each run reads this private file for audience, tone and layout. Your prompt takes priority.
-
-### Examples
-
-> /pr-explainer Show the chart team why changing the Visits line to orange worked in light mode but failed in dark mode. Use the same edit on both builds.
-
-![The Visits line stays blue in dark mode before the fix and turns orange afterward.](skills/artifact/examples/case.png)
-
-See the [thumbnail cache comparison](skills/artifact/examples/comparison.png) for a performance report. Both examples use fictional data.
+Set your own defaults in `~/.config/review-pages/taste.md` ([example](taste.example.md)).
