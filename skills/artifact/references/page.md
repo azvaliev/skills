@@ -17,6 +17,15 @@ Answer their question first. “Why does it matter?” Show who is affected and 
 - **Team PR.** The owning team and its manager know the product. Show who is affected, the change from the base and why it matters, then the trace and fix.
 - **Model comparison.** A teammate may be choosing a model. Which should they use? Start with the recommendation and each model’s cost and quality on the same work. Any savings from a PR come second.
 
+## Builder effort
+
+Choose by what the page must explain, regardless of diff size. Set the Opus 5.6 builder’s `effort` explicitly on delegation.
+
+- **Low** (`low`) by default for one clear result, a direct before/after or a small edit. Switching among known examples can stay Low.
+- **Medium** (`medium`) when the builder must reconcile evidence, trace dependent steps or work out how multiple choices affect the result.
+
+Use only these two levels. If review uncovers a dependency the Low build missed, use Medium for the correction. Keep reviewer effort separate.
+
 ## Brief the page builder
 
 Give the builder the path to this guide and any applicable [PR guidance](pr-explainer.md). Give it the essentials directly, even if it can read the thread.

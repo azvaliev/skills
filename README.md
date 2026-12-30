@@ -25,6 +25,6 @@ Three before-and-after examples with fictional data.
 - [`/artifact`](skills/artifact/SKILL.md) turns a question, screenshot or set of results into a visual explanation.
 - [`/pr-explainer`](skills/pr-explainer/SKILL.md) uses `/artifact` to show the same task before and after a pull request.
 
-Your agent needs to delegate to Claude Opus 5.6 at high effort and check the page in a browser. Without [Artifact publishing access](https://code.claude.com/docs/en/artifacts#availability), it returns local HTML.
+Your agent delegates the page to Claude Opus 5.6 at [Low or Medium effort](skills/artifact/references/page.md#builder-effort) and checks it in a browser. Without [Artifact publishing access](https://code.claude.com/docs/en/artifacts#availability), it returns local HTML.
 
 Set your own defaults in `~/.config/review-pages/taste.md` ([example](taste.example.md)).
