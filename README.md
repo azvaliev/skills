@@ -1,19 +1,69 @@
 # Skills
 
+## Install
+
+Install all skills for your agent, then start a fresh session.
+
+<details>
+<summary>Claude Code</summary>
+
+```sh
+npx skills add azvaliev/skills -g -a claude-code -s '*'
+```
+
+</details>
+
+<details>
+<summary>Codex</summary>
+
+```sh
+npx skills add azvaliev/skills -g -a codex -s '*'
+```
+
+</details>
+
+<details>
+<summary>Cursor</summary>
+
+```sh
+npx skills add azvaliev/skills -g -a cursor -s '*'
+```
+
+</details>
+
+<details>
+<summary>Gemini CLI</summary>
+
+```sh
+npx skills add azvaliev/skills -g -a gemini-cli -s '*'
+```
+
+</details>
+
+<details>
+<summary>GitHub Copilot</summary>
+
+```sh
+npx skills add azvaliev/skills -g -a github-copilot -s '*'
+```
+
+</details>
+
+<details>
+<summary>OpenCode</summary>
+
+```sh
+npx skills add azvaliev/skills -g -a opencode -s '*'
+```
+
+</details>
+
 ## Review Pages
 
 Give your agent a diff, a screenshot or a set of results. Get one HTML page that shows what changed and why it matters.
 
 - [`/artifact`](skills/artifact/SKILL.md) makes visual explanations, comparisons and setup guides.
 - [`/pr-explainer`](skills/pr-explainer/SKILL.md) uses `/artifact` to show the same task before and after a pull request, including the step that changed the outcome.
-
-### Install
-
-Install both together in Claude Code, then start a fresh session.
-
-```sh
-npx skills add azvaliev/skills -g -a claude-code -s artifact pr-explainer
-```
 
 Both skills return a private Claude Artifact link by default. You get local HTML only if your agent lacks [Artifact publishing access](https://code.claude.com/docs/en/artifacts#availability).
 
