@@ -15,7 +15,9 @@ Install both together in Claude Code, then start a fresh session.
 npx skills add azvaliev/skills -g -a claude-code -s artifact pr-explainer
 ```
 
-Your agent needs to delegate to Claude Opus 5.6 at high effort and open a browser to check the result. You get local HTML by default. Ask for a Claude Artifact if you want one.
+Both skills return a private Claude Artifact link by default. You get local HTML only if your agent lacks [Artifact publishing access](https://code.claude.com/docs/en/artifacts#availability).
+
+Your agent needs to delegate to Claude Opus 5.6 at high effort and open a browser to check the result.
 
 ### Make it yours
 

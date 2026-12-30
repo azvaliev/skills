@@ -1,6 +1,6 @@
 # Publish on Claude
 
-Use this guide only when the user asks for a Claude Artifact. For a local draft, return the reviewed HTML.
+Publish the reviewed bundle unchanged as a private Claude Artifact by default. Keep new pages owner-only unless the user explicitly requests wider access. If the user asks for a local draft, return it without uploading.
 
 ## Bundle
 
@@ -11,8 +11,10 @@ Use this guide only when the user asks for a Claude Artifact. For a local draft,
 
 ## Upload
 
-Use the available Claude Artifact tool. If unavailable, return the local bundle and flag that the upload is pending. Pass the absolute path to `index.html`, a title and an icon, and list every extra file explicitly. Omit the URL for a new page.
+Use the `Artifact` tool in the current session or an authorized Claude Code session that can read the bundle. If neither has publishing access, return the reviewed local HTML and explain why it wasn't uploaded. Never substitute a public host.
 
-For updates, read the live version first and publish to the same URL against the version you reviewed. If it changed, reconcile and review again. Never force it.
+Pass the absolute path to `index.html`, a title and an icon, and list every extra file explicitly. Omit the URL for a new page. Resolve upload errors before claiming success. If the result is uncertain, check for an existing upload before retrying.
 
-Verify the returned version, access and warnings. Open the link in a signed-in browser. Check the visuals and assets at desktop and phone widths. Try the first and last controls. Make sure readers can scroll clear of Claude's floating buttons. Leave sharing alone unless asked. Report any checks you couldn’t complete.
+For updates, read the live version first. Preserve its URL and sharing settings unless asked to change them. Publish against the version you reviewed. If it changed, reconcile and review again. Never force it.
+
+Open the returned link in a signed-in browser. Reload and verify the version, audience and role. Check warnings, visuals and assets at desktop and phone widths. Try the first and last controls. Make sure readers can scroll clear of Claude's floating buttons. Return the verified `claude.ai/artifact` link and report any checks you couldn’t complete.
